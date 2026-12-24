@@ -107,7 +107,14 @@ export default function Home() {
           text-shadow: var(--cpu-glow);
         }
         .cpu-stat-label { margin-top: .5rem; color: var(--cpu-muted); }
+        .cpu-stat-title {  display: block;  color: var(--cpu-primary); font: 1.5rem "Zen Dots", sans-serif;  text-shadow: var(--cpu-glow);
+        }
 
+        .cpu-stat-label {
+         margin-top: .75rem;
+         color: var(--cpu-muted);
+         line-height: 1.7;
+        }
         .cpu-section { padding-block: 6rem; }
         .cpu-section-title {
           margin: 0;
@@ -180,22 +187,33 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="cpu-stats">
-        <div className="cpu-container cpu-stats-grid">
-          <div>
-            <div className="cpu-stat-number">120+</div>
-            <div className="cpu-stat-label">Members</div>
-          </div>
-          <div>
-            <div className="cpu-stat-number">30+</div>
-            <div className="cpu-stat-label">Events / year</div>
-          </div>
-          <div>
-            <div className="cpu-stat-number">15</div>
-            <div className="cpu-stat-label">Projects shipped</div>
-          </div>
-        </div>
-      </section>
+      
+
+<section id="about" className="cpu-stats">
+  <div className="cpu-container cpu-stats-grid">
+    <div className="cpu-stat">
+      <span className="cpu-stat-title">Code Together</span>
+      <p className="cpu-stat-label">
+        Collaborative repos, shared ideas and real-world projects.
+      </p>
+    </div>
+
+    <div className="cpu-stat">
+      <span className="cpu-stat-title">Level Up</span>
+      <p className="cpu-stat-label">
+        Hands-on workshops, technical sharing and continuous learning.
+      </p>
+    </div>
+
+    <div className="cpu-stat">
+      <span className="cpu-stat-title">Community</span>
+      <p className="cpu-stat-label">
+        Like-minded members, industry talks and meaningful connections.
+      </p>
+    </div>
+  </div>
+</section>
+
 
       <section id="activities" className="cpu-container cpu-section">
         <h2 className="cpu-section-title">
