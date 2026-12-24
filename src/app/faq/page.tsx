@@ -18,13 +18,13 @@ const faqs = [
     category: "Events",
     items: [
       ["What events do we run?", "We run events related to computer science and coding, including beginner-friendly workshops and other tech activities."],
-      ["How do I register for an event?", "We will provide a registration form before the event."],
+      ["How do I register for an event?", "We will provide a registration form before the event on our social media channels."],
     ],
   },
   {
     category: "Projects",
     items: [
-      ["What projects can I join?", "[Current projects]."],
+      ["What projects can I join?", "Projects will be announced soon."],
       ["Can I suggest a project?", "You can contact our committee members through the contact page."],
     ],
   },
