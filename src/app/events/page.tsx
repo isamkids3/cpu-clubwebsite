@@ -1,9 +1,22 @@
+import EventsContent from "./_components/EventsContent";
+import { Zen_Dots, Play } from "next/font/google";
+
+const zenDots = Zen_Dots({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-zen-dots",
+});
+
+const play = Play({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-play",
+});
+
 export default function EventsPage() {
   return (
-    <div className="flex min-h-[calc(100vh-140px)] items-center justify-center">
-      <h1 className="text-5xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100">
-        In Construction
-      </h1>
+    <div className={`${zenDots.variable} ${play.variable} [font-family:var(--font-play)]`}>
+      <EventsContent />
     </div>
   );
 }
