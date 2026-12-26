@@ -1,60 +1,9 @@
+"use client";
+
 import Image from "next/image";
-
-type EventStatus = "Upcoming" | "Past";
-
-type ClubEvent = {
-  title: string;
-  date: string;
-  time: string;
-  location: string;
-  description: string;
-  status: EventStatus;
-  accent: "lime" | "green" | "mint";
-  image?: string;
-};
-
-const EVENTS: ClubEvent[] = [
-  {
-    title: "Web Development Workshop",
-    date: "28 February 2026",
-    time: "2:00 PM - 5:00 PM",
-    location: "Lab 2.09",
-    description:
-      "Build a complete responsive website using modern web technologies in this hands-on beginner-friendly workshop.",
-    status: "Upcoming",
-    accent: "lime",
-  },
-  {
-    title: "Python Coding Challenge",
-    date: "14 March 2026",
-    time: "10:00 AM - 1:00 PM",
-    location: "Computer Lab",
-    description:
-      "Put your problem-solving skills to the test in a friendly coding challenge with prizes and great competition.",
-    status: "Upcoming",
-    accent: "green",
-  },
-  {
-    title: "Tech Industry Talk",
-    date: "21 March 2026",
-    time: "3:00 PM - 4:30 PM",
-    location: "Auditorium",
-    description:
-      "Hear from industry professionals about career paths, emerging technology and how to prepare for the workplace.",
-    status: "Upcoming",
-    accent: "mint",
-  },
-  {
-    title: "Introduction to Git & GitHub",
-    date: "30 January 2026",
-    time: "2:00 PM - 4:00 PM",
-    location: "Lab 2.11",
-    description:
-      "A practical introduction to version control, collaboration and open-source workflows for every experience level.",
-    status: "Past",
-    accent: "lime",
-  },
-];
+import Link from "next/link";
+import { useState } from "react";
+import { EVENTS, type EventStatus } from "../events-data";
 
 const ACCENT_STYLES = {
   lime: "border-[#b7ff42] bg-[#b7ff42] text-[#07100a]",
@@ -89,6 +38,13 @@ function LocationIcon() {
 }
 
 export default function EventsContent() {
+  const [activeFilter, setActiveFilter] = useState<"All" | EventStatus>("All");
+  const filters: Array<"All" | EventStatus> = ["All", "Upcoming", "Past"];
+  const visibleEvents =
+    activeFilter === "All"
+      ? EVENTS
+      : EVENTS.filter((event) => event.status === activeFilter);
+
   return (
     <section className="relative isolate min-h-[calc(100vh-140px)] overflow-hidden bg-[#050806] px-5 py-16 text-[#f3f7f4] sm:px-8 lg:px-12 lg:py-20">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_86%_8%,rgba(75,255,132,0.18),transparent_23%),radial-gradient(circle_at_12%_78%,rgba(35,180,83,0.12),transparent_28%),linear-gradient(145deg,#050806_0%,#07100a_58%,#030504_100%)]" />
@@ -110,76 +66,78 @@ export default function EventsContent() {
           </div>
 
           <div className="flex w-fit rounded-full border border-[#2b3a30] bg-[#0a100c] p-1" aria-label="Event filters">
-            <button type="button" className="rounded-full bg-[#78ed90] px-5 py-2.5 text-sm font-bold text-[#07100a]">
-              All
-            </button>
-            <button type="button" className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#9ea9a1]">
-              Upcoming
-            </button>
-            <button type="button" className="rounded-full px-5 py-2.5 text-sm font-semibold text-[#9ea9a1]">
-              Past
-            </button>
+            {filters.map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                aria-pressed={activeFilter === filter}
+                onClick={() => setActiveFilter(filter)}
+                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition ${
+                  activeFilter === filter
+                    ? "bg-[#78ed90] text-[#07100a]"
+                    : "text-[#9ea9a1] hover:text-[#d9e3dc]"
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
           </div>
         </header>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {EVENTS.map((event) => (
-            <article
-              key={event.title}
+          {visibleEvents.map((event) => (
+            <Link
+              key={event.slug}
+              href={`/events/${event.slug}`}
               className="group overflow-hidden rounded-[16px] border border-[#26352b] bg-[#0a100c]/95 shadow-[0_18px_50px_rgba(0,0,0,0.24)] transition duration-200 hover:-translate-y-1 hover:border-[#69bd7d]"
             >
-              <div className="relative h-44 overflow-hidden border-b border-[#26352b] bg-[linear-gradient(135deg,#111b14_0%,#1d3824_48%,#0c140f_100%)]">
-                {event.image ? (
-                  // The optional event image can be supplied through the event data.
-                  <Image
-                    src={event.image}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(150,255,173,0.22),transparent_18%),linear-gradient(125deg,transparent_34%,rgba(120,237,144,0.10)_34%,rgba(120,237,144,0.10)_36%,transparent_36%)]">
-                    <div className="absolute left-6 top-6 h-16 w-16 rounded-full border border-[#86a991]/40" />
-                    <div className="absolute bottom-5 right-7 h-10 w-28 border border-[#86a991]/30" />
-                    <div className="absolute bottom-8 right-10 h-px w-16 bg-[#86a991]/50" />
-                  </div>
-                )}
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a100c] to-transparent" />
-                <span className={`absolute left-5 top-5 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] ${ACCENT_STYLES[event.accent]}`}>
+              <article>
+                <div className="relative h-44 overflow-hidden border-b border-[#26352b] bg-[linear-gradient(135deg,#111b14_0%,#1d3824_48%,#0c140f_100%)]">
+                  {event.image ? (
+                    <Image src={event.image} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(150,255,173,0.22),transparent_18%),linear-gradient(125deg,transparent_34%,rgba(120,237,144,0.10)_34%,rgba(120,237,144,0.10)_36%,transparent_36%)]">
+                      <div className="absolute left-6 top-6 h-16 w-16 rounded-full border border-[#86a991]/40" />
+                      <div className="absolute bottom-5 right-7 h-10 w-28 border border-[#86a991]/30" />
+                      <div className="absolute bottom-8 right-10 h-px w-16 bg-[#86a991]/50" />
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0a100c] to-transparent" />
+                  <span className={`absolute left-5 top-5 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] ${ACCENT_STYLES[event.accent]}`}>
                     {event.status}
                   </span>
-              </div>
-
-              <div className="p-6 sm:p-7">
-                <div className="mb-3 flex items-center justify-between gap-4">
-                  <span className="text-xs font-bold tracking-[0.16em] text-[#73a980]">
-                    CPU-{String(EVENTS.indexOf(event) + 1).padStart(2, "0")}
-                  </span>
                 </div>
-                <h2 className="[font-family:var(--font-zen-dots)] max-w-[430px] text-xl leading-8 sm:text-[24px]">
-                  {event.title}
-                </h2>
-                <p className="mt-3 max-w-[520px] text-sm leading-6 text-[#aab5ad]">
-                  {event.description}
-                </p>
 
-                <div className="mt-7 grid gap-3 border-t border-[#26352b] pt-5 text-sm font-semibold text-[#c1cbc4] sm:grid-cols-3">
-                  <div className="flex items-center gap-2">
-                    <CalendarIcon />
-                    <span>{event.date}</span>
+                <div className="p-6 sm:p-7">
+                  <div className="mb-3 flex items-center justify-between gap-4">
+                    <span className="text-xs font-bold tracking-[0.16em] text-[#73a980]">
+                      CPU-{String(EVENTS.indexOf(event) + 1).padStart(2, "0")}
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <ClockIcon />
-                    <span>{event.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <LocationIcon />
-                    <span>{event.location}</span>
+                  <h2 className="[font-family:var(--font-zen-dots)] max-w-[430px] text-xl leading-8 sm:text-[24px]">
+                    {event.title}
+                  </h2>
+                  <p className="mt-3 max-w-[520px] text-sm leading-6 text-[#aab5ad]">
+                    {event.description}
+                  </p>
+
+                  <div className="mt-7 grid gap-3 border-t border-[#26352b] pt-5 text-sm font-semibold text-[#c1cbc4] sm:grid-cols-3">
+                    <div className="flex items-center gap-2">
+                      <CalendarIcon />
+                      <span>{event.date}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <ClockIcon />
+                      <span>{event.time}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <LocationIcon />
+                      <span>{event.location}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </article>
+              </article>
+            </Link>
           ))}
         </div>
       </div>
