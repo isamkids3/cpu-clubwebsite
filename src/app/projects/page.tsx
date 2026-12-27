@@ -3,13 +3,15 @@ import { projects } from "./projects";
 
 export default function ProjectsPage() {
   return (
-    <div className="p-8">
-      <h1 className="text-5xl font-bold tracking-tight text-neutral-800 dark:text-neutral-100">
+    <div className="min-h-[calc(100vh-140px)] bg-neutral-950 p-8 text-white">
+      <h1 className="text-5xl font-bold tracking-tight">
         Projects 
       </h1>
-      {projects.map((project) => (
+      <div className="mt-8 grid gap-6 md:grid-cols-3">
+        {projects.map((project) => (
         <ProjectCard key={project.id} title={project.title} description={project.description} githubUrl={project.githubUrl}/>
       ))}
+      </div>
     </div>
   );
 }
