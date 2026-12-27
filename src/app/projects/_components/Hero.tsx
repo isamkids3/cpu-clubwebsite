@@ -4,8 +4,6 @@ import GitHubIcon from "./GitHubIcon";
 
 const SUBMIT_FORM_URL = "https://forms.google.com";
 const GITHUB_URL = "https://github.com";
-const LIGHT_GREY = "#2B2E31"; 
-const DARKER_GREY = "#121314";
 
 export default function Hero() {
   return (
