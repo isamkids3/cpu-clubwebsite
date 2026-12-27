@@ -9,7 +9,7 @@ export default function ProjectsPage() {
       </h1>
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {projects.map((project) => (
-        <ProjectCard key={project.id} title={project.title} description={project.description} githubUrl={project.githubUrl}/>
+        <ProjectCard key={project.id} title={project.title} description={project.description} tags={project.tags} githubUrl={project.githubUrl} banner={project.banner}/>
       ))}
       </div>
     </div>
