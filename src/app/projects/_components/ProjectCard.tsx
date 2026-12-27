@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import Image from "next/image";
+import GitHubIcon from "./GitHubIcon";
 
 type ProjectCardProps = {
     title: string;
@@ -32,8 +33,10 @@ export default function ProjectCard({ title, description, githubUrl, tags, banne
       href={githubUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-auto self-start inline-block rounded-md bg-green-400 px-4 py-2 text-sm font-bold text-black hover:bg-[#6BFF6B]"
-      >GitHub</a>
+      className="mt-auto self-start inline-flex items-center gap-2 rounded-md bg-green-400 px-4 py-2 text-sm font-bold text-black hover:bg-[#6BFF6B]"
+      >
+        <GitHubIcon/>
+        GitHub</a>
     </div>
   );
 }
